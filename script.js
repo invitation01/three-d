@@ -1,6 +1,6 @@
 'use strict';
 const data = window.ALBUMS || {1:[],2:[],3:[]};
-const names = ['Album 1','Album 2','Album 3'];
+const names = ['A','H','P'];
 const formatCount = count => count + (count === 1 ? " item" : " items");
 const albums = document.getElementById('albums');
 const gallery = document.getElementById('gallery');
@@ -48,15 +48,14 @@ viewer.addEventListener('close', () => {
  stopMovie();
 });
 function imageElement(src, alt) { const img = new Image(); img.src = src; img.alt = alt; return img; }
-for (let id=1; id<=3; id++) {
+for (const id of [2, 1, 3]) {
  const files = data[id] || [];
  const card = document.createElement('button'); card.className='album';
  if(files.length){const img=preview(files.find(src => !isVideo(src)) || files[0], ''); img.classList.add('cover');card.append(img);}
- const number=document.createElement('span');number.className='number';number.textContent='ALBUM / 0'+id;
  const bottom=document.createElement('div');bottom.className='album-bottom';
  const info=document.createElement('div');const title=document.createElement('h2');title.textContent=names[id-1];
  const count=document.createElement('p');count.textContent=formatCount(files.length);info.append(title,count);
- const arrow=document.createElement('span');arrow.className='round';arrow.textContent='↗';bottom.append(info,arrow);card.append(number,bottom);
+ const arrow=document.createElement('span');arrow.className='round';arrow.textContent='↗';bottom.append(info,arrow);card.append(bottom);
  card.addEventListener('click', () => {
    history.pushState({galleryAlbum: id}, '');
    openAlbum(id);
